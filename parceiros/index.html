@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Data Room | Land Business</title>
+  <meta name="theme-color" content="#11110f">
+  <style>
+    :root { --preto:#11110f; --preto2:#191816; --bronze:#b88a5a; --bronze2:#d1aa7a; --branco:#fff; --cinza:#bcb8b1; --linha:rgba(184,138,90,.42); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--preto); color:var(--cinza); font-family:Arial,Helvetica,sans-serif; line-height:1.6; font-size:15px; min-height:100vh; }
+    a { color:var(--bronze2); }
+    .container { width:min(1100px,92%); margin:0 auto; }
+    header { border-bottom:1px solid var(--linha); padding:22px 0; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    .brand { font-family:Georgia,"Times New Roman",serif; font-size:23px; letter-spacing:3px; color:var(--branco); text-decoration:none; }
+    .brand span { color:var(--bronze); }
+    .who { font-size:12px; letter-spacing:1px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    main { padding:48px 0 80px; }
+    .kicker { color:var(--bronze); font-size:11px; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+    h1 { font-family:Georgia,serif; font-weight:400; font-size:clamp(28px,4.5vw,40px); color:var(--branco); line-height:1.15; margin-bottom:10px; }
+    h2 { font-family:Georgia,serif; font-weight:400; font-size:22px; color:var(--bronze2); margin:44px 0 14px; padding-top:24px; border-top:1px solid rgba(255,255,255,.08); }
+    h3 { font-family:Georgia,serif; font-weight:400; font-size:19px; color:var(--branco); margin-bottom:6px; line-height:1.3; }
+    p { margin-bottom:12px; }
+    .card { background:var(--preto2); border:1px solid rgba(255,255,255,.08); border-radius:4px; padding:26px; }
+    .login { max-width:460px; margin:40px auto 0; }
+    label { display:block; font-size:11px; letter-spacing:2px; text-transform:uppercase; margin:16px 0 6px; }
+    input[type=email], input[type=text], input[type=date], select {
+      width:100%; padding:12px 14px; background:#0c0c0b; border:1px solid rgba(255,255,255,.16); color:var(--branco); font-size:15px; border-radius:3px; }
+    input:focus, select:focus, button:focus-visible { outline:2px solid var(--bronze); outline-offset:1px; }
+    button { cursor:pointer; font-size:11px; letter-spacing:2px; text-transform:uppercase; padding:12px 18px; border-radius:3px; border:1px solid var(--bronze); background:var(--bronze); color:var(--preto); font-weight:700; }
+    button.ghost { background:transparent; color:var(--bronze2); }
+    button.mini { padding:6px 10px; font-size:10px; letter-spacing:1px; }
+    button:disabled { opacity:.5; cursor:default; }
+    .msg { margin-top:16px; font-size:14px; min-height:20px; }
+    .msg.erro { color:#e2a08a; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:18px; margin-top:26px; }
+    .ficha .cod { color:var(--bronze); font-size:11px; letter-spacing:2px; margin-bottom:8px; }
+    .ficha dl { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; font-size:13px; margin:12px 0; }
+    .ficha dt { color:#8f8b84; text-transform:uppercase; font-size:10px; letter-spacing:1px; padding-top:3px; }
+    .ficha dd { color:var(--branco); }
+    .docs { border-top:1px solid rgba(255,255,255,.08); margin-top:14px; padding-top:14px; font-size:13px; }
+    .docs ul { list-style:none; margin-top:6px; }
+    .docs li { margin-bottom:6px; }
+    .docs button.link { background:none; border:none; color:var(--bronze2); text-transform:none; letter-spacing:0; font-size:13px; padding:0; text-decoration:underline; font-weight:400; text-align:left; }
+    .tag { display:inline-block; font-size:10px; letter-spacing:1px; text-transform:uppercase; padding:2px 8px; border:1px solid var(--linha); border-radius:20px; color:var(--bronze2); }
+    .tag.off { border-color:rgba(255,255,255,.2); color:#8f8b84; }
+    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid rgba(255,255,255,.08); vertical-align:middle; }
+    th { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#8f8b84; font-weight:400; }
+    td { color:var(--branco); }
+    .scroll { overflow-x:auto; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+    .row > div { flex:1 1 180px; }
+    .aviso { font-size:12px; color:#8f8b84; margin-top:26px; }
+    footer { border-top:1px solid var(--linha); padding:26px 0; font-size:11px; letter-spacing:1px; color:#9d9992; background:#0c0c0b; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container top">
+    <a class="brand" href="../">LAND <span>BUSINESS</span></a>
+    <div class="who" id="who" hidden>
+      <span id="whoEmail"></span>
+      <button class="ghost mini" id="sair" type="button">Sair</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- LOGIN -->
+    <section id="vLogin" hidden>
+      <div class="card login">
+        <div class="kicker">Acesso restrito</div>
+        <h1>Data Room</h1>
+        <p>Ambiente reservado a parceiros e investidores convidados pela Land Business.</p>
+        <form id="fLogin">
+          <label for="email">Seu e-mail</label>
+          <input type="email" id="email" required autocomplete="email" placeholder="nome@empresa.com.br">
+          <div style="margin-top:18px"><button type="submit" id="bLogin">Receber link de acesso</button></div>
+        </form>
+        <div class="msg" id="mLogin" role="status"></div>
+        <p class="aviso">O acesso é individual e registrado. Ao entrar, você concorda com a
+          <a href="../privacidade.html">Política de Privacidade</a> e com o dever de confidencialidade sobre o conteúdo.</p>
+      </div>
+    </section>
+
+    <!-- AGUARDANDO -->
+    <section id="vPendente" hidden>
+      <div class="card login">
+        <div class="kicker">Cadastro recebido</div>
+        <h1>Aguardando liberação</h1>
+        <p>Seu e-mail foi registrado. O acesso ao catálogo é liberado pela Land Business após a validação do cadastro.</p>
+        <p>Dúvidas: <a href="mailto:juridico@landbusiness.com.br">juridico@landbusiness.com.br</a></p>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="vCatalogo" hidden>
+      <div class="kicker">Parceiros · Land Business</div>
+      <h1>Catálogo de oportunidades</h1>
+      <p>Informações resumidas e de caráter preliminar. A documentação completa de cada área é liberada
+        individualmente, mediante acordo de confidencialidade assinado.</p>
+      <div class="grid" id="grid"></div>
+      <p class="aviso" id="vazio" hidden>Nenhuma oportunidade disponível no momento.</p>
+      <p class="aviso">As informações não constituem oferta vinculante e dependem de confirmação documental.
+        É vedado o repasse deste conteúdo a terceiros.</p>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="vAdmin" hidden>
+      <h2>Administração · Usuários</h2>
+      <div class="scroll"><table id="tUsers"><thead><tr><th>E-mail</th><th>Cadastro</th><th>Situação</th><th></th></tr></thead><tbody></tbody></table></div>
+
+      <h2>Administração · Áreas</h2>
+      <div class="scroll"><table id="tAreas"><thead><tr><th>Código</th><th>Ref. interna</th><th>Título</th><th>Região</th><th>Situação</th><th></th></tr></thead><tbody></tbody></table></div>
+
+      <h2>Administração · Liberar documentos</h2>
+      <form id="fAcesso" class="row">
+        <div><label for="aUser">Usuário</label><select id="aUser" required></select></div>
+        <div><label for="aArea">Área</label><select id="aArea" required></select></div>
+        <div><label for="aNda">NDA assinada em</label><input type="date" id="aNda" required></div>
+        <div style="flex:0 0 auto"><button type="submit">Liberar</button></div>
+      </form>
+      <div class="scroll"><table id="tAcessos"><thead><tr><th>Usuário</th><th>Área</th><th>NDA</th><th></th></tr></thead><tbody></tbody></table></div>
+
+      <h2>Administração · Enviar documento</h2>
+      <form id="fDoc" class="row">
+        <div><label for="dArea">Área</label><select id="dArea" required></select></div>
+        <div><label for="dNome">Nome exibido</label><input type="text" id="dNome" required maxlength="120"></div>
+        <div><label for="dFile">Arquivo</label><input type="file" id="dFile" required></div>
+        <div style="flex:0 0 auto"><button type="submit" id="bDoc">Enviar</button></div>
+      </form>
+      <div class="msg" id="mDoc" role="status"></div>
+
+      <h2>Administração · Registro de acessos</h2>
+      <div class="scroll"><table id="tLog"><thead><tr><th>Data</th><th>Usuário</th><th>Ação</th><th>Área</th><th>Documento</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">LAND BUSINESS · Intermediação imobiliária: Bryan Monteiro Furtado · CRECI/SP 302.338-F · Conteúdo confidencial</div>
+</footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const sb = createClient('https://lmoirhjbrqmljcwpexwy.supabase.co', 'sb_publishable_gzo__ZazCGTGGvRvD6jszg_RnbkEFFQ');
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') n.className = v; else if (k === 'onclick') n.addEventListener('click', v); else n.setAttribute(k, v);
+  }
+  for (const k of kids) n.append(k instanceof Node ? k : document.createTextNode(k ?? ''));
+  return n;
+};
+const show = (...ids) => ['vLogin', 'vPendente', 'vCatalogo', 'vAdmin'].forEach(v => $(v).hidden = !ids.includes(v));
+const dataBR = s => s ? new Date(s).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+const log = (acao, area_id = null, documento_id = null) => sb.from('acessos_log').insert({ acao, area_id, documento_id }).then(() => {});
+
+let perfil = null, areas = [], acessos = [];
+
+$('fLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const m = $('mLogin'); m.className = 'msg'; m.textContent = 'Enviando…'; $('bLogin').disabled = true;
+  const { error } = await sb.auth.signInWithOtp({
+    email: $('email').value.trim(),
+    options: { emailRedirectTo: location.origin + location.pathname }
+  });
+  $('bLogin').disabled = false;
+  if (error) { m.className = 'msg erro'; m.textContent = 'Não foi possível enviar o link agora. Tente novamente em alguns minutos.'; }
+  else m.textContent = 'Enviamos um link de acesso para o seu e-mail. Abra-o neste mesmo navegador.';
+});
+
+$('sair').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+
+async function iniciar(session) {
+  if (!session) { $('who').hidden = true; show('vLogin'); return; }
+  $('whoEmail').textContent = session.user.email; $('who').hidden = false;
+  const { data } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+  perfil = data;
+  if (!perfil || !(perfil.aprovado || perfil.is_admin)) { show('vPendente'); return; }
+  if (!sessionStorage.getItem('lb_log')) { log('login'); sessionStorage.setItem('lb_log', '1'); }
+  await carregarCatalogo();
+  if (perfil.is_admin) { show('vCatalogo', 'vAdmin'); await carregarAdmin(); } else show('vCatalogo');
+}
+
+async function carregarCatalogo() {
+  const [a, x, d] = await Promise.all([
+    sb.from('areas').select('*').order('ordem'),
+    sb.from('area_acessos').select('area_id').eq('user_id', perfil.id),
+    sb.from('documentos').select('*').order('nome')
+  ]);
+  areas = a.data || []; acessos = (x.data || []).map(r => r.area_id);
+  const docs = d.data || [];
+  const grid = $('grid'); grid.replaceChildren();
+  const visiveis = areas.filter(r => r.publicado || perfil.is_admin);
+  $('vazio').hidden = visiveis.length > 0;
+  for (const r of visiveis) {
+    const liberado = perfil.is_admin || acessos.includes(r.id);
+    const meus = docs.filter(k => k.area_id === r.id);
+    const dl = el('dl');
+    for (const [t, v] of [['Local', [r.regiao, r.uf].filter(Boolean).join('/')], ['Produto', r.tipo], ['Área', r.metragem], ['Estágio', r.estagio]])
+      if (v) dl.append(el('dt', {}, t), el('dd', {}, v));
+    const bloco = el('div', { class: 'docs' });
+    if (liberado) {
+      bloco.append(el('span', { class: 'tag' }, 'Documentação liberada'));
+      const ul = el('ul');
+      if (!meus.length) ul.append(el('li', {}, 'Nenhum documento disponível ainda.'));
+      for (const k of meus) ul.append(el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => abrirDoc(k) }, k.nome)));
+      bloco.append(ul);
+    } else {
+      bloco.append(el('p', {}, 'Documentação completa disponível mediante NDA.'),
+        el('button', { class: 'ghost mini', type: 'button', onclick: ev => pedir(r, ev.currentTarget) }, 'Solicitar documentação'));
+    }
+    const cab = el('div', { class: 'cod' }, r.codigo + (r.publicado ? '' : ' · RASCUNHO (não publicado)'));
+    grid.append(el('article', { class: 'card ficha' }, cab, el('h3', {}, r.titulo), dl, el('p', {}, r.descricao || ''), bloco));
+    if (!perfil.is_admin) log('ver_area', r.id);
+  }
+}
+
+async function abrirDoc(k) {
+  const { data, error } = await sb.storage.from('documentos').createSignedUrl(k.storage_path, 120);
+  if (error || !data) { alertar('Documento indisponível.'); return; }
+  log('abrir_documento', k.area_id, k.id);
+  window.open(data.signedUrl, '_blank', 'noopener');
+}
+
+function pedir(r, btn) {
+  log('pedir_acesso', r.id);
+  btn.disabled = true; btn.textContent = 'Solicitação registrada';
+  location.href = 'mailto:juridico@landbusiness.com.br?subject=' + encodeURIComponent('Solicitação de documentação — ' + r.codigo)
+    + '&body=' + encodeURIComponent('Solicito a documentação completa da oportunidade ' + r.codigo + ' e o envio do acordo de confidencialidade (NDA) para assinatura.');
+}
+
+function alertar(t) { const m = $('mDoc'); m.className = 'msg erro'; m.textContent = t; }
+
+async function carregarAdmin() {
+  const [u, ai, ac, lg, dc] = await Promise.all([
+    sb.from('profiles').select('*').order('created_at', { ascending: false }),
+    sb.from('areas_interno').select('*'),
+    sb.from('area_acessos').select('*'),
+    sb.from('acessos_log').select('*').order('created_at', { ascending: false }).limit(200),
+    sb.from('documentos').select('id,nome')
+  ]);
+  const users = u.data || [], interno = ai.data || [], grants = ac.data || [], logs = lg.data || [], docs = dc.data || [];
+  const uMail = id => users.find(x => x.id === id)?.email || '—';
+  const aCod = id => areas.find(x => x.id === id)?.codigo || '—';
+
+  const tu = $('tUsers').tBodies[0]; tu.replaceChildren();
+  for (const x of users) {
+    const sit = x.is_admin ? el('span', { class: 'tag' }, 'Administrador') : el('span', { class: 'tag' + (x.aprovado ? '' : ' off') }, x.aprovado ? 'Aprovado' : 'Pendente');
+    const b = x.is_admin ? '' : el('button', { class: 'ghost mini', type: 'button', onclick: async () => { await sb.from('profiles').update({ aprovado: !x.aprovado }).eq('id', x.id); carregarAdmin(); } }, x.aprovado ? 'Bloquear' : 'Aprovar');
+    tu.append(el('tr', {}, el('td', {}, x.email), el('td', {}, dataBR(x.created_at)), el('td', {}, sit), el('td', {}, b)));
+  }
+
+  const ta = $('tAreas').tBodies[0]; ta.replaceChildren();
+  for (const r of areas) {
+    const i = interno.find(k => k.area_id === r.id);
+    const b = el('button', { class: 'ghost mini', type: 'button', onclick: async () => { await sb.from('areas').update({ publicado: !r.publicado }).eq('id', r.id); await carregarCatalogo(); carregarAdmin(); } }, r.publicado ? 'Despublicar' : 'Publicar');
+    ta.append(el('tr', {}, el('td', {}, r.codigo), el('td', {}, i ? `${i.ref_interna} · ${i.titulo_interno || ''}` : ''), el('td', {}, r.titulo), el('td', {}, [r.regiao, r.uf].filter(Boolean).join('/')),
+      el('td', {}, el('span', { class: 'tag' + (r.publicado ? '' : ' off') }, r.publicado ? 'Publicada' : 'Rascunho')), el('td', {}, b)));
+  }
+
+  const opt = (sel, lista, f) => { $(sel).replaceChildren(...lista.map(x => el('option', { value: x.id }, f(x)))); };
+  opt('aUser', users.filter(x => !x.is_admin), x => x.email);
+  opt('aArea', areas, x => x.codigo + ' — ' + x.titulo);
+  opt('dArea', areas, x => x.codigo + ' — ' + x.titulo);
+
+  const tg = $('tAcessos').tBodies[0]; tg.replaceChildren();
+  for (const g of grants) {
+    const b = el('button', { class: 'ghost mini', type: 'button', onclick: async () => { await sb.from('area_acessos').delete().eq('user_id', g.user_id).eq('area_id', g.area_id); carregarAdmin(); } }, 'Revogar');
+    tg.append(el('tr', {}, el('td', {}, uMail(g.user_id)), el('td', {}, aCod(g.area_id)), el('td', {}, g.nda_assinada_em ? new Date(g.nda_assinada_em + 'T12:00').toLocaleDateString('pt-BR') : ''), el('td', {}, b)));
+  }
+
+  const nomes = { login: 'Entrou', ver_area: 'Viu a ficha', abrir_documento: 'Abriu documento', pedir_acesso: 'Pediu documentação' };
+  const tl = $('tLog').tBodies[0]; tl.replaceChildren();
+  for (const l of logs)
+    tl.append(el('tr', {}, el('td', {}, dataBR(l.created_at)), el('td', {}, uMail(l.user_id)), el('td', {}, nomes[l.acao] || l.acao), el('td', {}, l.area_id ? aCod(l.area_id) : ''), el('td', {}, docs.find(d => d.id === l.documento_id)?.nome || '')));
+}
+
+$('fAcesso').addEventListener('submit', async e => {
+  e.preventDefault();
+  await sb.from('area_acessos').upsert({ user_id: $('aUser').value, area_id: $('aArea').value, nda_assinada_em: $('aNda').value, liberado_por: perfil.id });
+  carregarAdmin();
+});
+
+$('fDoc').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = $('dFile').files[0], m = $('mDoc'); if (!f) return;
+  m.className = 'msg'; m.textContent = 'Enviando…'; $('bDoc').disabled = true;
+  const ext = (f.name.match(/\.[A-Za-z0-9]{1,6}$/) || [''])[0].toLowerCase();
+  const path = `${$('dArea').value}/${crypto.randomUUID()}${ext}`;
+  const up = await sb.storage.from('documentos').upload(path, f, { contentType: f.type || 'application/octet-stream' });
+  if (up.error) { m.className = 'msg erro'; m.textContent = 'Falha no envio: ' + up.error.message; $('bDoc').disabled = false; return; }
+  const ins = await sb.from('documentos').insert({ area_id: $('dArea').value, nome: $('dNome').value.trim(), storage_path: path });
+  $('bDoc').disabled = false;
+  if (ins.error) { m.className = 'msg erro'; m.textContent = 'Arquivo enviado, mas não registrado: ' + ins.error.message; return; }
+  m.textContent = 'Documento enviado.'; e.target.reset(); await carregarCatalogo(); carregarAdmin();
+});
+
+sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_OUT') iniciar(null); });
+const { data: { session } } = await sb.auth.getSession();
+iniciar(session);
+</script>
+</body>
+</html>
